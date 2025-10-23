@@ -1,0 +1,51 @@
+server:
+  - listen: 8080
+    server_name: [example]
+    host: 127.0.0.1
+    root: ./www/html
+    index: [index.html,index.php]
+    max_body_size: 1000000
+    error_page:
+      400: ./error_pages/400.html
+      401: ./error_pages/401.html
+      403: ./error_pages/403.html
+      404: ./error_pages/404.html
+      413: ./error_pages/413.html
+      414: ./error_pages/414.html
+      500: ./error_pages/500.html
+      507: ./error_pages/507.html
+
+    locations:
+    /route1:
+      root: ./www/route1
+      allow_methods: [GET,POST,DELETE]
+      index: [index.html,index.html]
+      autoindex: true
+      upload: true
+      cgi: false
+      upload_path: ./www/route1
+      cgi_path: [/usr/bin/python3,/bin/php-cgi]
+      cgi_ext: [.py,.php]
+
+    /route2:
+      root: ./www/route2
+      allow_methods: [GET,POST,DELETE]
+      index: []
+      autoindex: true
+      upload: true
+      cgi: false
+      upload_path: /home/mouzerzo/goinfre/www
+      cgi_path: [/usr/bin/python3,/bin/php-cgi]
+      cgi_ext: [.py,.php]
+
+    /route3:
+      root: ./www/route3
+      index: [index.py,index.html]
+      allow_methods: [POST,GET,DELETE]
+      autoindex: false
+      cgi: true
+      upload: true
+      upload_path: /home/mouzerzo/goinfre/www
+      cgi_path: [/usr/bin/php-cgi,/usr/bin/python3]
+      cgi_ext: [.php,.py]
+      return: [308,/new-uri]
